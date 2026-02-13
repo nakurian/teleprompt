@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #1a1a1a;
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Teleprompter styles */
+.teleprompter-container {
+  position: relative;
+  overflow-y: auto;
+  scroll-behavior: auto;
+  scrollbar-width: none;
+}
+
+.teleprompter-container::-webkit-scrollbar {
+  display: none;
+}
+
+/* Reading guideline — horizontal highlight bar at center */
+.reading-guideline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 3px;
+  background: var(--accent);
+  opacity: 0.6;
+  pointer-events: none;
+  z-index: 10;
+  box-shadow: 0 0 16px 4px rgba(59, 130, 246, 0.3);
+}
+
+/* PiP window — full height chain so teleprompter can scroll */
+.pip-body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.pip-body > * {
+  height: 100%;
+}
+
+/* The teleprompter-container inside PiP handles its own scrolling */
+.pip-body .teleprompter-container {
+  overflow-y: auto !important;
+}
+
+/* Control bar slider styling */
+input[type="range"] {
+  appearance: none;
+  height: 6px;
+  background: #333;
+  border-radius: 3px;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: var(--accent);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: var(--accent);
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+}
+
+/* Textarea styling */
+textarea {
+  scrollbar-width: thin;
+  scrollbar-color: #333 transparent;
+}
+
+textarea::-webkit-scrollbar {
+  width: 6px;
+}
+
+textarea::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+textarea::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 3px;
+}
+
+/* Button base */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  transition: background-color 150ms, opacity 150ms;
+  cursor: pointer;
+  border: none;
+  color: white;
+}
+
+.btn-primary {
+  background: var(--accent);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-secondary {
+  background: #333;
+}
+
+.btn-secondary:hover {
+  background: #444;
+}
+
+.btn-danger {
+  background: #dc2626;
+}
+
+.btn-danger:hover {
+  background: #b91c1c;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
