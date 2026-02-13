@@ -8,7 +8,30 @@ A floating teleprompter for video calls. Read your notes while maintaining eye c
 
 ---
 
-## Getting Started
+## Download (No Install Required)
+
+Just want to use it? Download the standalone app — no Node.js, npm, or dev tools needed.
+
+| Platform | Download |
+|----------|----------|
+| **macOS** (Intel + Apple Silicon) | [Teleprompt-1.0.0-universal.dmg](https://github.com/nakurian/teleprompt/releases/latest/download/Teleprompt-1.0.0-universal.dmg) |
+| **Windows** | Coming soon |
+
+### macOS Quick Start
+
+1. Download and open the `.dmg`
+2. Drag **Teleprompt** to your Applications folder (or double-click to run directly)
+3. Paste or type your script in the editor
+4. Click **Float (Transparent)** — a transparent overlay appears on top of everything
+5. Position it near your webcam and click **Play**
+
+> **Note:** macOS may show a security warning since the app isn't signed. Right-click the app → Open → Open to bypass it.
+
+---
+
+## Developer Setup
+
+If you want to run from source or contribute:
 
 ### Prerequisites
 
@@ -122,6 +145,25 @@ All controls are in the bar at the bottom of the main window.
 | Safari | No | Floating window API not available |
 
 Electron mode works on **macOS**, **Windows**, and **Linux** regardless of browser.
+
+---
+
+## Building the Standalone App
+
+To package the app as a standalone `.dmg` or `.exe`:
+
+```bash
+# macOS (.dmg — universal binary for Intel + Apple Silicon)
+npm run electron:build:mac
+
+# Windows (.exe — NSIS installer)
+npm run electron:build:win
+
+# Current platform
+npm run electron:build
+```
+
+Build output goes to the `release/` directory.
 
 ---
 

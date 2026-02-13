@@ -1,31 +1,74 @@
 {
   "name": "teleprompt",
   "version": "1.0.0",
+  "description": "Floating teleprompter for video calls",
+  "author": "Teleprompt",
   "private": true,
   "main": "electron/main.js",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "electron:dev": "concurrently \"next dev\" \"wait-on http://localhost:3000 && electron .\""
+    "electron:dev": "concurrently \"next dev\" \"wait-on http://localhost:3000 && electron .\"",
+    "electron:build": "next build && electron-builder --config",
+    "electron:build:mac": "next build && electron-builder --mac --config",
+    "electron:build:win": "next build && electron-builder --win --config"
   },
   "dependencies": {
-    "concurrently": "^9.1.2",
-    "electron": "^35.1.2",
     "next": "^16.1.6",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
-    "tsx": "^4.19.4",
-    "wait-on": "^8.0.3",
     "zustand": "^5.0.11"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.18",
     "@types/node": "^25.2.3",
     "@types/react": "^19.2.14",
+    "concurrently": "^9.1.2",
+    "electron": "^35.1.2",
     "electron-builder": "^26.0.12",
     "postcss": "^8.5.6",
     "tailwindcss": "^4.1.18",
-    "typescript": "^5.9.3"
+    "tsx": "^4.19.4",
+    "typescript": "^5.9.3",
+    "wait-on": "^8.0.3"
+  },
+  "build": {
+    "appId": "com.teleprompt.app",
+    "productName": "Teleprompt",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "!node_modules/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "out",
+        "to": "out"
+      }
+    ],
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["universal"]
+        }
+      ],
+      "category": "public.app-category.productivity"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "allowToChangeInstallationDirectory": true,
+      "oneClick": false
+    }
   }
 }

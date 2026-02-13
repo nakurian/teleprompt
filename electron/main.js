@@ -1,8 +1,63 @@
-const { app, BrowserWindow, ipcMain, globalShortcut } = require('electron');
+const { app, BrowserWindow, ipcMain, globalShortcut, protocol, net } = require('electron');
 const path = require('path');
+const fs = require('fs');
 
-const DEV_URL = 'http://localhost:3000';
 const preloadPath = path.join(__dirname, 'preload.js');
+
+protocol.registerSchemesAsPrivileged([
+  {
+    scheme: 'app',
+    privileges: {
+      standard: true,
+      secure: true,
+      supportFetchAPI: true,
+      corsEnabled: true,
+    },
+  },
+]);
+
+const isDev = !app.isPackaged;
+
+function getURL(routePath) {
+  if (isDev) {
+    return `http://localhost:3000${routePath}`;
+  }
+  return `app://.${routePath}`;
+}
+
+function resolveFilePath(urlPath) {
+  const outDir = isDev
+    ? path.join(__dirname, '..', 'out')
+    : path.join(process.resourcesPath, 'out');
+
+  // Remove leading slash
+  let filePath = urlPath.startsWith('/') ? urlPath.slice(1) : urlPath;
+
+  // Root → index.html
+  if (!filePath || filePath === '') {
+    return path.join(outDir, 'index.html');
+  }
+
+  // Check if it's a file with extension
+  if (path.extname(filePath)) {
+    return path.join(outDir, filePath);
+  }
+
+  // Try as directory with index.html (e.g., /overlay → overlay/index.html)
+  const asDir = path.join(outDir, filePath, 'index.html');
+  if (fs.existsSync(asDir)) {
+    return asDir;
+  }
+
+  // Try with .html extension
+  const asHtml = path.join(outDir, filePath + '.html');
+  if (fs.existsSync(asHtml)) {
+    return asHtml;
+  }
+
+  // Fallback
+  return path.join(outDir, filePath);
+}
 
 let mainWindow = null;
 let overlayWindow = null;
@@ -19,7 +74,7 @@ function createMainWindow() {
     },
   });
 
-  mainWindow.loadURL(DEV_URL);
+  mainWindow.loadURL(getURL('/'));
 
   mainWindow.on('closed', () => {
     mainWindow = null;
@@ -57,7 +112,7 @@ function createOverlayWindow() {
     overlayWindow.setAlwaysOnTop(true, 'screen-saver');
   }
 
-  overlayWindow.loadURL(`${DEV_URL}/overlay`);
+  overlayWindow.loadURL(getURL('/overlay'));
 
   overlayWindow.on('closed', () => {
     overlayWindow = null;
@@ -103,6 +158,12 @@ function toggleOverlayLock() {
 // ─── App lifecycle ─────────────────────────────
 
 app.whenReady().then(() => {
+  protocol.handle('app', (request) => {
+    const url = new URL(request.url);
+    const filePath = resolveFilePath(url.pathname);
+    return net.fetch(`file://${filePath}`);
+  });
+
   createMainWindow();
 
   // Global shortcut: Cmd+Shift+L toggles overlay lock (works from any app)
