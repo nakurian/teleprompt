@@ -1,69 +1,129 @@
 # Teleprompter
 
-A browser-based floating teleprompter for video calls. Uses Chrome's Document Picture-in-Picture API to create an always-on-top scrolling text overlay that floats above Microsoft Teams, Zoom, or any other app — no installation required.
+A floating teleprompter for video calls. Read your notes while maintaining eye contact with the camera — the scrolling text floats above Microsoft Teams, Zoom, or any other app.
 
-## Why This Exists
+**Two modes:**
+- **Browser mode** — works in Chrome/Edge, no install needed. The floating window has a dark background.
+- **Electron mode** — truly transparent overlay. See your video call *through* the scrolling text. Move it, resize it, lock it in place.
 
-Reading notes during video calls means looking away from the camera. This teleprompter floats a small window near your webcam so you can read while maintaining eye contact.
+---
 
-## Prerequisites
+## Getting Started
+
+### Prerequisites
 
 - **Node.js 18+** — [Download here](https://nodejs.org/)
-- **Chrome 116+** or **Edge 116+** (required for Document Picture-in-Picture API)
+- **Chrome 116+** or **Edge 116+** (for browser mode)
 
-## Quick Start
+### Install
 
 ```bash
 git clone git@github.com:nakurian/teleprompt.git
 cd teleprompt
 npm install
+```
+
+---
+
+## Mode 1: Browser Mode (Quick & Simple)
+
+Best if you just want a floating text window with no extra setup.
+
+```bash
 npm run dev
 ```
 
-Open **http://localhost:3000** in Chrome or Edge.
+1. Open **http://localhost:3000** in Chrome or Edge
+2. Paste or type your script in the editor
+3. Click **Float** — a small floating window appears on top of other apps
+4. Click **Play** (or press `Space`) to start scrolling
+5. Position the floating window near your webcam
+6. Open Teams/Zoom — the floating window stays on top
 
-## How to Use
+> **Note:** The floating window has a dark background. You can adjust the opacity, but you cannot see through it to the desktop. For a truly transparent overlay, use Electron mode.
 
-1. **Paste your script** into the text editor — formatting from websites (paragraphs, headings, lists) is automatically preserved
-2. Click **Float** to launch the always-on-top floating window
-3. **Position the floating window** near your webcam
-4. Click **Play** to start scrolling (or press `Space`)
-5. **Adjust speed, font size, and background opacity** from the control bar at the bottom of the main page
-6. Open your video call app — the floating window stays on top
+---
 
-### Controls
+## Mode 2: Electron Mode (Transparent Overlay)
 
-| Control | Description |
-|---------|-------------|
+Best for seeing your video call through the teleprompter text. The overlay is truly transparent — only the text is visible.
+
+```bash
+npm run electron:dev
+```
+
+This opens the full app in its own window. Then:
+
+1. Paste or type your script in the editor
+2. Click **Float (Transparent)** — a transparent overlay appears on top of everything
+3. **Drag the bar at the top** of the overlay to move it where you want
+4. **Drag any edge or corner** of the overlay to resize it
+5. Click **Lock** in the overlay's top bar when you're happy with the position — clicks will now pass through to your desktop/Teams/Zoom below
+6. Press **Cmd+Shift+L** (Mac) or **Ctrl+Shift+L** (Windows/Linux) to unlock the overlay if you need to move it again
+7. Click **Play** in the main window (or press `Space`) to start scrolling
+
+### Overlay Controls
+
+| Action | How |
+|--------|-----|
+| **Move overlay** | Drag the thin bar at the top of the overlay |
+| **Resize overlay** | Drag any edge or corner |
+| **Lock** (click-through) | Click the "Lock" button in the overlay's top bar |
+| **Unlock** | Press **Cmd+Shift+L** from anywhere (global shortcut) |
+| **Close overlay** | Click "Unfloat" in the main window |
+
+---
+
+## Controls (Both Modes)
+
+All controls are in the bar at the bottom of the main window.
+
+| Control | What it does |
+|---------|--------------|
 | **Play / Pause** | Start or stop auto-scrolling |
-| **Speed** (1–10) | Scroll speed — 1 is a slow crawl, 10 is fast |
-| **Size** (18–64px) | Font size in the teleprompter |
-| **BG** (30–100%) | Background darkness of the teleprompter |
-| **Reset** | Stop scrolling and jump back to the top |
-| **Edit / Prompter** | Switch between text editor and teleprompter preview |
-| **Float / Unfloat** | Open or close the floating Picture-in-Picture window |
+| **Speed** (1–10) | How fast the text scrolls (1 = slow crawl, 10 = fast) |
+| **Size** (18–64px) | How big the text appears |
+| **BG** (30–100%) | How dark the background is |
+| **Reset** | Stop scrolling and jump back to the beginning |
+| **Edit / Prompter** | Switch between the text editor and the scrolling view |
+| **Float / Unfloat** | Open or close the floating overlay window |
 
 ### Keyboard Shortcuts
 
-| Key | Action |
-|-----|--------|
+| Key | What it does |
+|-----|--------------|
 | `Space` | Play / Pause |
-| `Arrow Up` / `Arrow Down` | Adjust scroll speed |
-| `+` / `-` | Adjust font size |
-| `Escape` | Stop and reset to top |
+| `Arrow Up` / `Arrow Down` | Speed up / slow down |
+| `+` / `-` | Bigger / smaller text |
+| `Escape` | Stop and jump to the beginning |
+| `Cmd+Shift+L` | Lock / unlock the transparent overlay (Electron mode) |
 
-> Keyboard shortcuts are disabled while typing in the text editor.
+> Keyboard shortcuts don't work while you're typing in the text editor (so you can type normally).
 
-## Browser Support
+---
 
-| Browser | Supported | Notes |
-|---------|-----------|-------|
-| Chrome 116+ | Yes | Full Document PiP support |
-| Edge 116+ | Yes | Full support (Chromium-based) |
-| Firefox | No | Document PiP API not available |
-| Safari | No | Document PiP API not available |
+## Tips
 
-This covers the typical setup for Teams/Zoom users on desktop.
+- **Keep sentences short** — short lines are easier to read while glancing at the camera
+- **Use blank lines** to create natural pauses between sections
+- **Position the overlay near your webcam** so it looks like you're making eye contact
+- **Start at speed 2–3** and adjust as you get comfortable
+- **Paste from anywhere** — formatting from websites (paragraphs, headings, lists) is automatically preserved as clean text
+
+---
+
+## Browser Support (Browser Mode)
+
+| Browser | Works? | Notes |
+|---------|--------|-------|
+| Chrome 116+ | Yes | Full support |
+| Edge 116+ | Yes | Full support |
+| Firefox | No | Floating window API not available |
+| Safari | No | Floating window API not available |
+
+Electron mode works on **macOS**, **Windows**, and **Linux** regardless of browser.
+
+---
 
 ## Tech Stack
 
@@ -71,45 +131,36 @@ This covers the typical setup for Teams/Zoom users on desktop.
 - **React 19** + TypeScript
 - **Tailwind CSS v4**
 - **Zustand** for state management
-- **Document Picture-in-Picture API** for the floating always-on-top window
+- **Electron** for the transparent overlay mode
+- **Document Picture-in-Picture API** for the browser floating window
+- **BroadcastChannel API** for syncing state between Electron windows
 
 ## Project Structure
 
 ```
 src/
 ├── app/
-│   ├── page.tsx               # Main page — composes all components
-│   ├── layout.tsx             # Root layout with metadata
-│   └── globals.css            # Tailwind imports + custom styles
+│   ├── page.tsx               # Main page — editor, controls, teleprompter
+│   ├── overlay/page.tsx       # Transparent overlay page (Electron mode)
+│   ├── layout.tsx             # Root layout
+│   └── globals.css            # Styles
 ├── components/
-│   ├── Teleprompter.tsx       # Scrolling text display with reading guideline
-│   ├── TextEditor.tsx         # Script input with HTML paste support
-│   ├── ControlBar.tsx         # Playback, display controls, and keyboard shortcuts
-│   └── PipLauncher.tsx        # Float/unfloat button with browser support detection
+│   ├── Teleprompter.tsx       # Scrolling text display
+│   ├── TextEditor.tsx         # Script input with paste support
+│   ├── ControlBar.tsx         # Playback and display controls
+│   └── PipLauncher.tsx        # Float button (auto-detects Electron vs browser)
 ├── hooks/
-│   ├── useAutoScroll.ts       # 60fps scroll engine with fractional pixel accumulator
-│   └── usePictureInPicture.ts # Document PiP window lifecycle management
-└── stores/
-    └── teleprompterStore.ts   # Zustand state (text, speed, fontSize, opacity, playback)
+│   ├── useAutoScroll.ts       # Smooth 60fps scroll engine
+│   └── usePictureInPicture.ts # Browser floating window management
+├── stores/
+│   └── teleprompterStore.ts   # Shared state with cross-window sync
+└── types/
+    └── electron.d.ts          # TypeScript types for Electron API
+
+electron/
+├── main.js                    # Electron main process (windows, shortcuts)
+└── preload.js                 # Secure bridge between Electron and the web app
 ```
-
-## How It Works
-
-The app uses the [Document Picture-in-Picture API](https://developer.chrome.com/docs/web-platform/document-picture-in-picture/) to move the teleprompter DOM node into a browser-managed floating window. This window is always-on-top at the OS level, so it floats above Teams, Zoom, or any other app.
-
-Key technical details:
-- The floating window **shares the same JavaScript context** as the main page — Zustand state, React hooks, and event handlers all work seamlessly across both windows
-- Stylesheets are **copied into the PiP window** so the teleprompter renders identically
-- The scroll engine uses **requestAnimationFrame** at 60fps with a **fractional pixel accumulator** — this allows sub-pixel scroll speeds (e.g., 0.15 px/frame at speed 1) without the browser rounding them to zero
-- When the floating window is closed, the teleprompter DOM node is **moved back** to the main page automatically
-
-## Notes
-
-- The floating window is always-on-top, managed by the OS through the browser's PiP API
-- Pasting from websites preserves paragraph structure, headings, and list formatting
-- The control bar stays in the main browser tab — the floating window only shows the scrolling text
-- Closing the floating window returns the teleprompter back to the main page
-- True window transparency (seeing through to the desktop) is not possible with Document PiP — that would require an Electron wrapper
 
 ## License
 
